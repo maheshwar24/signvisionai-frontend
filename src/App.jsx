@@ -8,7 +8,7 @@ import { translations } from './translations';
 
 // API Request Helper with Offline Fallback
 export async function makeAPIRequest(endpoint, method = "GET", body = null) {
-  const API_URL = "http://localhost:5000";
+  const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
   const token = localStorage.getItem('authToken');
   const headers = {
     'Content-Type': 'application/json',
