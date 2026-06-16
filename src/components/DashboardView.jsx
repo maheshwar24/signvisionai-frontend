@@ -1341,38 +1341,52 @@ export default function DashboardView({
       <div className="dashboard-layout">
         
         {/* Navigation Sidebar Panel */}
-        <aside className="sidebar-container">
-          <div className="sidebar-profile-card">
-            <div className="sidebar-avatar" id="sidebar-avatar">{user?.name ? user.name.charAt(0).toUpperCase() : 'U'}</div>
-            <div className="sidebar-profile-info">
-              <strong id="sidebar-username">{user?.name || 'Ramesh Babu'}</strong>
-              <span id="sidebar-usertype" style={{ textTransform: 'capitalize' }}>{user?.user_type?.replace('_', ' ') || 'Registered user'}</span>
+        <aside className="sidebar" style={{ paddingTop: '90px' }}>
+          <div className="user-badge" style={{ marginBottom: '30px' }}>
+            <div className="user-badge-avatar">{user?.name ? user.name.charAt(0).toUpperCase() : 'U'}</div>
+            <div className="user-badge-info">
+              <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 'bold', color: '#fff' }}>{user?.name || 'Ramesh Babu'}</h4>
+              <p style={{ margin: '2px 0 0', fontSize: '11px', color: 'var(--text-muted)', textTransform: 'capitalize' }}>{user?.user_type?.replace('_', ' ') || 'Registered user'}</p>
             </div>
           </div>
 
-          <nav style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
-            <a href="#" className={`sidebar-item ${activeSubview === 'dash-home' ? 'active' : ''}`} onClick={(e) => { e.preventDefault(); setActiveSubview('dash-home'); }}>
-              <i className="fa-solid fa-house"></i> {getTranslation(currentLanguage, 'home_dashboard')}
-            </a>
-            <a href="#" className={`sidebar-item ${activeSubview === 'dash-sign-to-text' ? 'active' : ''}`} onClick={(e) => { e.preventDefault(); setActiveSubview('dash-sign-to-text'); }}>
-              <i className="fa-solid fa-video"></i> {getTranslation(currentLanguage, 'sign_to_text')}
-            </a>
-            <a href="#" className={`sidebar-item ${activeSubview === 'dash-text-to-sign' ? 'active' : ''}`} onClick={(e) => { e.preventDefault(); setActiveSubview('dash-text-to-sign'); }}>
-              <i className="fa-solid fa-keyboard"></i> {getTranslation(currentLanguage, 'text_to_sign')}
-            </a>
-            <a href="#" className={`sidebar-item ${activeSubview === 'dash-history' ? 'active' : ''}`} onClick={(e) => { e.preventDefault(); setActiveSubview('dash-history'); }}>
-              <i className="fa-solid fa-clock-rotate-left"></i> {getTranslation(currentLanguage, 'history_log')}
-            </a>
-            <a href="#" className={`sidebar-item ${activeSubview === 'dash-learning' ? 'active' : ''}`} onClick={(e) => { e.preventDefault(); setActiveSubview('dash-learning'); }}>
-              <i className="fa-solid fa-graduation-cap"></i> {getTranslation(currentLanguage, 'ai_learning')}
-            </a>
-            <a href="#" className={`sidebar-item ${activeSubview === 'dash-settings' ? 'active' : ''}`} onClick={(e) => { e.preventDefault(); setActiveSubview('dash-settings'); }}>
-              <i className="fa-solid fa-sliders"></i> {getTranslation(currentLanguage, 'settings_panel')}
-            </a>
-            <a href="#" className={`sidebar-item ${activeSubview === 'dash-sos' ? 'active' : ''}`} style={{ borderLeft: '3px solid var(--accent-red)' }} onClick={(e) => { e.preventDefault(); setActiveSubview('dash-sos'); }}>
-              <i className="fa-solid fa-triangle-exclamation" style={{ color: 'var(--accent-red)' }}></i> {getTranslation(currentLanguage, 'accessibility_sos')}
-            </a>
-          </nav>
+          <ul className="sidebar-menu" style={{ padding: 0, margin: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '5px' }}>
+            <li className={`sidebar-item ${activeSubview === 'dash-home' ? 'active' : ''}`}>
+              <a href="#" onClick={(e) => { e.preventDefault(); setActiveSubview('dash-home'); }}>
+                <i className="fa-solid fa-house"></i> {getTranslation(currentLanguage, 'home_dashboard')}
+              </a>
+            </li>
+            <li className={`sidebar-item ${activeSubview === 'dash-sign-to-text' ? 'active' : ''}`}>
+              <a href="#" onClick={(e) => { e.preventDefault(); setActiveSubview('dash-sign-to-text'); }}>
+                <i className="fa-solid fa-video"></i> {getTranslation(currentLanguage, 'sign_to_text')}
+              </a>
+            </li>
+            <li className={`sidebar-item ${activeSubview === 'dash-text-to-sign' ? 'active' : ''}`}>
+              <a href="#" onClick={(e) => { e.preventDefault(); setActiveSubview('dash-text-to-sign'); }}>
+                <i className="fa-solid fa-keyboard"></i> {getTranslation(currentLanguage, 'text_to_sign')}
+              </a>
+            </li>
+            <li className={`sidebar-item ${activeSubview === 'dash-history' ? 'active' : ''}`}>
+              <a href="#" onClick={(e) => { e.preventDefault(); setActiveSubview('dash-history'); }}>
+                <i className="fa-solid fa-clock-rotate-left"></i> {getTranslation(currentLanguage, 'history_log')}
+              </a>
+            </li>
+            <li className={`sidebar-item ${activeSubview === 'dash-learning' ? 'active' : ''}`}>
+              <a href="#" onClick={(e) => { e.preventDefault(); setActiveSubview('dash-learning'); }}>
+                <i className="fa-solid fa-graduation-cap"></i> {getTranslation(currentLanguage, 'ai_learning')}
+              </a>
+            </li>
+            <li className={`sidebar-item ${activeSubview === 'dash-settings' ? 'active' : ''}`}>
+              <a href="#" onClick={(e) => { e.preventDefault(); setActiveSubview('dash-settings'); }}>
+                <i className="fa-solid fa-sliders"></i> {getTranslation(currentLanguage, 'settings_panel')}
+              </a>
+            </li>
+            <li className={`sidebar-item ${activeSubview === 'dash-sos' ? 'active' : ''}`} style={{ borderLeft: '3px solid var(--accent-red)' }}>
+              <a href="#" onClick={(e) => { e.preventDefault(); setActiveSubview('dash-sos'); }}>
+                <i className="fa-solid fa-triangle-exclamation" style={{ color: 'var(--accent-red)' }}></i> {getTranslation(currentLanguage, 'accessibility_sos')}
+              </a>
+            </li>
+          </ul>
         </aside>
 
         {/* Core Main Workspace Container */}
